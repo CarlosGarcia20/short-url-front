@@ -1,6 +1,6 @@
 import { useState } from "react"
 import toast from "react-hot-toast";
-import { API_URL } from '../config/Api.jsx'
+import { API_URL } from '../config/Api'
 import Carousel from "../components/Carousel.js";
 
 export default function Home() {
@@ -34,7 +34,7 @@ export default function Home() {
          setShortedUrl(`${window.location.origin}/${data.data.shortCode}`)
          setShortCode(data.data.shortCode)
       } catch (error) {
-         setError(error.message)
+         setError((error as any).message);
       } finally {
          setLoading(false);
       }

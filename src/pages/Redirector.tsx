@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { API_URL } from "../config/Api.jsx"
+import { API_URL } from "../config/Api"
 
 export default function Redirector() {
     const { shortCode } = useParams();
@@ -23,6 +23,8 @@ export default function Redirector() {
 
         searchAndRedirect();
     }, [shortCode]);
+
+    return null;
 
     // return (
     //     <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">

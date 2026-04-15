@@ -1,11 +1,11 @@
 import { useState } from "react";
 import toast from 'react-hot-toast';
-import { API_URL } from "../config/Api.jsx"
+import { API_URL } from "../config/Api"
 import alertDialog from "../components/Swal.js";
 
 export default function Manage() {
    const [code, setCode] = useState("");
-   const [data, setData] = useState(null);
+   const [data, setData] = useState<any>(null);
    const [loading, setLoading] = useState(false);
 
    const [editing, setEditing] = useState(false);
@@ -29,7 +29,7 @@ export default function Manage() {
          setData(data.data);
          setCode(data.data.shortCode);
       } catch (e) {
-         toast.error(e.message);
+         toast.error((e as any).message);
       } finally {
          setLoading(false);
       }
@@ -47,15 +47,15 @@ export default function Manage() {
          
          if (!res.ok) throw new Error(info.message || 'Error al actualizar');
 
-        setData((datosAnteriores) => ({
-            ...datosAnteriores,
+         setData((oldData: any) => ({
+            ...oldData,
             originalUrl: newUrl 
          }));
          setEditing(false);
          toast.success(info.message);
 
       } catch (error) {
-         toast.error(error.message)
+         toast.error((error as any).message);
       }
    }
 
@@ -84,7 +84,7 @@ export default function Manage() {
             setData(null);
             
          } catch (error) {
-            toast.error(error.message);
+            toast.error((error as any).message);
          }
       }
    }
